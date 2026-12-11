@@ -134,6 +134,13 @@ a.tool-card {
   color: var(--muted);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -148,7 +155,13 @@ a.tool-card {
   font-weight: 500;
 }
 
-.back-link:hover {
+.back-link.is-subtle {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+}
+
+.back-link:hover,
+.back-link.is-subtle:hover {
   background: var(--purple);
   border-color: var(--purple);
   color: #fff;

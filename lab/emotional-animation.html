@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>情绪表情 · 小测试 · 椰子糕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="纯 CSS 绘出的情绪表情动画，支持七种表情点击切换与自动演示。">
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:500,600,700|Work+Sans:400,500,600&display=swap" rel="stylesheet">
+  <link href="../tools/tools.css?v=20261211" rel="stylesheet">
+  <link href="lab.css?v=20261211" rel="stylesheet">
+  <style>
+    :root {
+      --u: min(1vh, 1.3vw);
+    }
+
+    body.stage-page {
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    }
+
+    .emotion-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .emotion-stage ul,
+    .emotion-stage li {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .starfield {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1px 1px at 26% 62%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(2px 2px at 41% 24%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 58% 12%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 73% 44%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(2px 2px at 84% 22%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 91% 68%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 19% 82%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 66% 78%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1px 1px at 33% 40%, rgba(255, 255, 255, 0.5), transparent);
+      opacity: 0.75;
+    }
+
+    ul#nav {
+      position: fixed;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: rgba(50, 50, 100, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    ul#nav li {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 46px;
+      height: 46px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      background: rgba(239, 239, 239, 0.92);
+      font-size: 24px;
+      user-select: none;
+    }
+
+    ul#nav li.selected {
+      transform: scale(1.16);
+      background: #fff;
+      box-shadow: 0 0 0 3px var(--purple);
+    }
+
+    ul#nav li:hover {
+      cursor: pointer;
+      transform: scale(1.1);
+      background: #fff;
+    }
+
+    .corpus {
+      position: absolute;
+      bottom: 0;
+      width: calc(80 * var(--u));
+      height: calc(50 * var(--u));
+      background: radial-gradient(#008068, #006653);
+      border-radius: calc(40 * var(--u)) calc(40 * var(--u)) 0 0;
+      filter: drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 50, 0.5));
+      box-shadow: inset calc(2 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 50, 0.1);
+    }
+
+    .corpus .chain {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -40%);
+      width: calc(30 * var(--u));
+      height: calc(50 * var(--u));
+      border: calc(2 * var(--u)) solid #ffbb33;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(0, 0, 50, 0.05));
+      box-shadow: inset calc(2 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 50, 0.1);
+    }
+
+    .corpus .belly {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(40 * var(--u));
+      height: calc(20 * var(--u));
+      border-right: calc(2 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-left: calc(2 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: calc(20 * var(--u)) calc(20 * var(--u)) 0 0;
+      filter: drop-shadow(calc(2 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 50, 0.5));
+      box-shadow: inset calc(2 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 50, 0.1);
+    }
+
+    #head {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: calc(16 * var(--u));
+      width: calc(40 * var(--u));
+      height: calc(60 * var(--u));
+      background: #008068;
+      border-radius: calc(20 * var(--u));
+      filter: drop-shadow(calc(1 * var(--u)) calc(1 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 50, 0.5));
+      box-shadow: inset calc(2 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 50, 0.1);
+      transition: 0.8s ease;
+      z-index: 1;
+    }
+
+    #head li.slice {
+      width: 100%;
+      height: calc(10 * var(--u));
+    }
+
+    #head li.slice:first-child {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: calc(20 * var(--u)) calc(20 * var(--u)) 0 0;
+      height: calc(20 * var(--u));
+    }
+
+    #head li.slice:first-child .hair {
+      position: absolute;
+      top: calc(-2 * var(--u));
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ff3333;
+      width: calc(6 * var(--u));
+      height: calc(8 * var(--u));
+      border-radius: 50%;
+      clip-path: polygon(50% 50%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    #head li.slice:first-child .folds {
+      height: calc(1 * var(--u));
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: calc(2 * var(--u));
+    }
+
+    #head li.slice:first-child #fold-1 {
+      margin-bottom: calc(2 * var(--u));
+      width: 50%;
+    }
+
+    #head li.slice:first-child #fold-2 {
+      width: 25%;
+    }
+
+    #head li.slice:nth-child(2) {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    #head li.slice:nth-child(2) .ears {
+      position: absolute;
+      top: 0;
+      height: calc(10 * var(--u));
+      width: calc(4 * var(--u));
+      transition: 0.8s ease;
+      box-shadow: inset 0 0 calc(2 * var(--u)) rgba(0, 0, 50, 0.5);
+    }
+
+    #head li.slice:nth-child(2) .ears:before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      content: "";
+      width: calc(1 * var(--u));
+      height: calc(6 * var(--u));
+    }
+
+    #head li.slice:nth-child(2) .ears#ear-l {
+      left: 0;
+      transform: translateX(-100%);
+      border-right: calc(0.5 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: calc(5 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)) calc(10 * var(--u));
+      background: #008068;
+    }
+
+    #head li.slice:nth-child(2) .ears#ear-l:before {
+      border: calc(0.5 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-right: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: calc(5 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)) calc(10 * var(--u));
+    }
+
+    #head li.slice:nth-child(2) .ears#ear-r {
+      right: 0;
+      transform: translateX(100%);
+      border-left: calc(0.5 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: calc(5 * var(--u)) calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u));
+      background: #008068;
+    }
+
+    #head li.slice:nth-child(2) .ears#ear-r:before {
+      border: calc(0.5 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-left: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: calc(5 * var(--u)) calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u));
+    }
+
+    #head li.slice:nth-child(2) .eyes {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(10 * var(--u));
+      width: calc(10 * var(--u));
+      background: #ffbb33;
+      border: calc(0.5 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: 50%;
+      overflow: hidden;
+      transition: 0.8s ease;
+    }
+
+    #head li.slice:nth-child(2) .eyes:before {
+      content: "";
+      height: calc(4 * var(--u));
+      width: calc(4 * var(--u));
+      background: #000;
+      border-radius: 50%;
+      border: calc(0.5 * var(--u)) solid #550080;
+      transition: 0.8s ease;
+      filter: drop-shadow(0 0 calc(0.25 * var(--u)) #550080);
+      box-shadow: inset 0 0 calc(1 * var(--u)) #32324b;
+    }
+
+    #head li.slice:nth-child(2) .eyes:after {
+      content: "";
+      position: absolute;
+      top: 35%;
+      right: 35%;
+      height: calc(1 * var(--u));
+      width: calc(1 * var(--u));
+      background: white;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 calc(0.25 * var(--u)) #c8c8c8);
+      box-shadow: inset 0 0 calc(1 * var(--u)) rgba(120, 120, 120, 0.25);
+    }
+
+    #head li.slice:nth-child(2) .eyes .eyelid {
+      position: absolute;
+      transform: translateY(-100%);
+      width: calc(40 * var(--u));
+      height: calc(40 * var(--u));
+      background: radial-gradient(#008068, #006653);
+      transition: 0.8s ease;
+    }
+
+    #head li.slice:nth-child(3) {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #head li.slice:nth-child(3) .nose {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: calc(10 * var(--u));
+      width: calc(10 * var(--u));
+      border-top: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: 50%;
+      transition: 0.8s ease;
+      filter: drop-shadow(0 calc(1 * var(--u)) calc(1 * var(--u)) black);
+    }
+
+    #head li.slice:nth-child(3) .nose .hole {
+      transform: translateY(-100%);
+      width: calc(2 * var(--u));
+      height: calc(2 * var(--u));
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 50%;
+    }
+
+    #head li.slice:last-child {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 0 0 calc(20 * var(--u)) calc(20 * var(--u));
+      height: calc(20 * var(--u));
+    }
+
+    #head li.slice:last-child .mouth {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: calc(24 * var(--u));
+      height: calc(12 * var(--u));
+      background: #005580;
+      border-radius: calc(2 * var(--u)) calc(2 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+      border: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: 0.8s ease;
+      filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(0, 0, 50, 0.2));
+      box-shadow: inset 0 0 calc(8 * var(--u)) rgba(0, 0, 0, 0.75);
+    }
+
+    #head li.slice:last-child .mouth .teeth {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      height: calc(2 * var(--u));
+    }
+
+    #head li.slice:last-child .mouth .teeth.top .tooth {
+      width: 22%;
+      height: calc(2 * var(--u));
+      background: #fff;
+      border-right: calc(0.2 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-bottom: calc(0.2 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-left: calc(0.2 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: calc(0.5 * var(--u)) calc(0.5 * var(--u)) calc(1 * var(--u)) calc(1 * var(--u));
+      filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(0, 0, 0, 0.2));
+      box-shadow: inset 0 0 calc(2 * var(--u)) rgba(200, 200, 200, 0.25);
+    }
+
+    #head li.slice:last-child .mouth .teeth.bottom .tooth {
+      width: 22%;
+      height: calc(2 * var(--u));
+      border: calc(0.2 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      background: #fff;
+      border-radius: calc(1 * var(--u)) calc(1 * var(--u)) calc(0.5 * var(--u)) calc(0.5 * var(--u));
+      filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(0, 0, 0, 0.2));
+      box-shadow: inset 0 0 calc(2 * var(--u)) rgba(200, 200, 200, 0.25);
+    }
+
+    /* Emotions */
+    #head.happy .eyes {
+      transform: scale(1);
+    }
+
+    #head.happy .eyes#eye-l:before,
+    #head.happy .eyes#eye-r:before {
+      transform: scale(1.33);
+    }
+
+    #head.astonished {
+      transform: translateY(calc(-4 * var(--u)));
+    }
+
+    #head.astonished .eyes {
+      transform: scale(0.75);
+    }
+
+    #head.astonished .slice:last-child .mouth {
+      border-radius: calc(12 * var(--u)) calc(12 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));
+      transform: scale(0.75) rotate(-5deg);
+    }
+
+    #head.feared .eyes {
+      transform: scale(1.25);
+    }
+
+    #head.feared .slice:last-child .mouth {
+      height: calc(16 * var(--u));
+      border-radius: calc(12 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+    }
+
+    #head.angry {
+      transform: translateY(calc(-4 * var(--u))) rotate(-5deg);
+    }
+
+    #head.angry .ears {
+      width: calc(2.5 * var(--u)) !important;
+    }
+
+    #head.angry .eyes {
+      transform: scale(1);
+    }
+
+    #head.angry .eyes#eye-l {
+      clip-path: polygon(30% 0%, 61% 11%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    #head.angry .eyes#eye-l:before {
+      transform: scale(0.75);
+      border: calc(2 * var(--u)) solid #550080;
+    }
+
+    #head.angry .eyes#eye-r {
+      clip-path: polygon(34% 14%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    #head.angry .eyes#eye-r:before {
+      transform: scale(0.75);
+      border: calc(2 * var(--u)) solid #550080;
+    }
+
+    #head.angry .nose {
+      transform: scale(1.2);
+    }
+
+    #head.angry .slice:last-child .mouth {
+      transform: rotate(4deg);
+      height: calc(4 * var(--u));
+      border-radius: calc(12 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+    }
+
+    #head.anguished {
+      transform: translateY(calc(-4 * var(--u))) rotate(5deg);
+    }
+
+    #head.anguished .eyes {
+      border: calc(0.5 * var(--u)) solid #008068 !important;
+      transform: scale(1);
+    }
+
+    #head.anguished #eye-l {
+      transform: scale(1.25);
+    }
+
+    #head.anguished #eye-l .eyelid {
+      transform: translateY(-62.5%) rotate(-23deg);
+    }
+
+    #head.anguished #eye-r {
+      transform: scale(0.75);
+    }
+
+    #head.anguished #eye-r .eyelid {
+      transform: translateY(-62.5%) rotate(23deg);
+    }
+
+    #head.anguished .slice:last-child .mouth {
+      height: calc(12 * var(--u));
+      border-radius: calc(4 * var(--u)) calc(4 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+      transform: rotate(-5deg);
+    }
+
+    #head.tired {
+      transform: translateY(calc(8 * var(--u)));
+    }
+
+    #head.tired .ears {
+      width: calc(3.5 * var(--u)) !important;
+    }
+
+    #head.tired .ears#ear-l,
+    #head.tired .ears#ear-l:before {
+      border-radius: calc(10 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)) !important;
+    }
+
+    #head.tired .ears#ear-r,
+    #head.tired .ears#ear-r:before {
+      border-radius: calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)) !important;
+    }
+
+    #head.tired .eyes {
+      border: calc(0.5 * var(--u)) solid #008068 !important;
+      transform: scale(0.75);
+    }
+
+    #head.tired .eyes .eyelid {
+      z-index: 1;
+      border-bottom: calc(1 * var(--u)) solid rgba(0, 0, 0, 0.25);
+      border-radius: 50%;
+    }
+
+    #head.tired #eye-l .eyelid {
+      transform: translateY(-49%);
+    }
+
+    #head.tired #eye-r .eyelid {
+      transform: translateY(-52%);
+    }
+
+    #head.tired .slice:last-child .mouth {
+      height: calc(16 * var(--u));
+      border-radius: calc(4 * var(--u)) calc(4 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+      transform: rotate(-5deg);
+    }
+
+    #head.ondrugs {
+      transform: translateY(calc(-4 * var(--u)));
+    }
+
+    #head.ondrugs .eyes {
+      transform: scale(1.25);
+    }
+
+    #head.ondrugs .eyes#eye-l:before,
+    #head.ondrugs .eyes#eye-r:before {
+      transform: scale(1.75);
+      border: calc(0.3333 * var(--u)) solid #550080;
+    }
+
+    #head.ondrugs .nose {
+      transform: scale(0.75);
+    }
+
+    #head.ondrugs .slice:last-child .mouth {
+      height: calc(16 * var(--u));
+      border-radius: calc(4 * var(--u)) calc(4 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u));
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --u: min(0.85vh, 1.4vw);
+      }
+
+      ul#nav {
+        top: auto;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 8px;
+        padding: 10px 12px;
+        max-width: calc(100vw - 24px);
+      }
+
+      ul#nav li {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="stage-page">
+  <header class="stage-bar">
+    <div class="stage-bar-group">
+      <a class="stage-pill" href="index.html">← 返回小测试</a>
+      <span class="stage-pill is-static" id="emotion-label">开心 · Happy</span>
+    </div>
+    <div class="stage-bar-group">
+      <button class="stage-pill" type="button" id="toggle-auto">暂停演示</button>
+    </div>
+  </header>
+
+  <main class="emotion-stage">
+    <div class="starfield" aria-hidden="true"></div>
+
+    <ul class="happy" id="head" aria-label="情绪角色">
+      <li class="slice">
+        <div class="hair"></div>
+        <div class="folds" id="fold-1"></div>
+        <div class="folds" id="fold-2"></div>
+      </li>
+      <li class="slice">
+        <div class="ears" id="ear-l"></div>
+        <div class="ears" id="ear-r"></div>
+        <div class="eyes" id="eye-l">
+          <div class="eyelid"></div>
+        </div>
+        <div class="eyes" id="eye-r">
+          <div class="eyelid"></div>
+        </div>
+      </li>
+      <li class="slice">
+        <div class="nose">
+          <div class="hole"></div>
+          <div class="hole"></div>
+        </div>
+      </li>
+      <li class="slice">
+        <div class="mouth">
+          <div class="teeth top">
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+          </div>
+          <div class="teeth bottom">
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="corpus" aria-hidden="true">
+      <div class="belly"></div>
+      <div class="chain"></div>
+    </div>
+
+    <ul id="nav" role="tablist" aria-label="选择表情">
+      <li class="selected" data-emotion="happy" data-label="开心 · Happy" role="tab" tabindex="0" title="开心">😃</li>
+      <li data-emotion="astonished" data-label="惊讶 · Astonished" role="tab" tabindex="0" title="惊讶">😲</li>
+      <li data-emotion="feared" data-label="害怕 · Feared" role="tab" tabindex="0" title="害怕">😱</li>
+      <li data-emotion="anguished" data-label="痛苦 · Anguished" role="tab" tabindex="0" title="痛苦">😧</li>
+      <li data-emotion="angry" data-label="生气 · Angry" role="tab" tabindex="0" title="生气">😡</li>
+      <li data-emotion="tired" data-label="疲惫 · Tired" role="tab" tabindex="0" title="疲惫">😪</li>
+      <li data-emotion="ondrugs" data-label="亢奋 · Surprise" role="tab" tabindex="0" title="亢奋">🎁</li>
+    </ul>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var head = document.getElementById("head");
+      var items = Array.prototype.slice.call(document.querySelectorAll("#nav li"));
+      var labelEl = document.getElementById("emotion-label");
+      var autoBtn = document.getElementById("toggle-auto");
+
+      var currentIndex = 0;
+      var timer = null;
+
+      function applyEmotion(index) {
+        currentIndex = (index + items.length) % items.length;
+        var item = items[currentIndex];
+        var emotion = item.getAttribute("data-emotion");
+        head.className = emotion;
+        items.forEach(function (el, idx) {
+          el.classList.toggle("selected", idx === currentIndex);
+          el.setAttribute("aria-selected", idx === currentIndex ? "true" : "false");
+        });
+        labelEl.textContent = item.getAttribute("data-label");
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        autoBtn.textContent = "自动演示";
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoBtn.textContent = "暂停演示";
+        timer = setInterval(function () {
+          applyEmotion(currentIndex + 1);
+        }, 1250);
+      }
+
+      items.forEach(function (item, index) {
+        item.addEventListener("click", function () {
+          stopAuto();
+          applyEmotion(index);
+        });
+        item.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            stopAuto();
+            applyEmotion(index);
+          }
+        });
+      });
+
+      autoBtn.addEventListener("click", function () {
+        if (timer) {
+          stopAuto();
+        } else {
+          startAuto();
+        }
+      });
+
+      applyEmotion(0);
+      startAuto();
+    })();
+  </script>
+</body>
+</html>

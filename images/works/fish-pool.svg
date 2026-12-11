@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#86defc"/>
+      <stop offset="24%" stop-color="#71cceb"/>
+      <stop offset="56%" stop-color="#60aef2"/>
+      <stop offset="82%" stop-color="#349ef8"/>
+      <stop offset="93%" stop-color="#cce293"/>
+      <stop offset="100%" stop-color="#e6cd6a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" fill="url(#water)"/>
+  <!-- Water ripples -->
+  <circle cx="204" cy="112" r="24" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="204" cy="112" r="42" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Food pellets -->
+  <ellipse cx="204" cy="112" rx="6" ry="4" fill="#52392b"/>
+  <ellipse cx="218" cy="142" rx="5.5" ry="3.8" fill="#52392b"/>
+  <!-- Bubbles -->
+  <g fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.85">
+    <circle cx="144" cy="90" r="4"/>
+    <circle cx="152" cy="70" r="2.8"/>
+    <circle cx="272" cy="168" r="4.5"/>
+    <circle cx="265" cy="146" r="3"/>
+    <circle cx="122" cy="202" r="3.5"/>
+  </g>
+  <!-- Fish 1 (orange, facing right) -->
+  <g transform="translate(88, 118)">
+    <polygon points="-14,16 12,2 12,30" fill="#e68848"/>
+    <ellipse cx="32" cy="16" rx="28" ry="16" fill="#e68848"/>
+    <circle cx="46" cy="12" r="3.5" fill="#111" stroke="#fff" stroke-width="2"/>
+  </g>
+  <!-- Fish 2 (coral, facing left) -->
+  <g transform="translate(298, 178) scale(-1, 1)">
+    <polygon points="-14,16 12,2 12,30" fill="#e65a48"/>
+    <ellipse cx="32" cy="16" rx="26" ry="15" fill="#e65a48"/>
+    <circle cx="45" cy="12" r="3.2" fill="#111" stroke="#fff" stroke-width="2"/>
+  </g>
+  <!-- Fish 3 (yellow, facing right) -->
+  <g transform="translate(132, 224) scale(0.92)">
+    <polygon points="-14,16 12,2 12,30" fill="#f1cf5e"/>
+    <ellipse cx="32" cy="16" rx="28" ry="16" fill="#f1cf5e"/>
+    <circle cx="46" cy="12" r="3.5" fill="#111" stroke="#fff" stroke-width="2"/>
+  </g>
+  <!-- Fish 4 (green, facing left) -->
+  <g transform="translate(328, 86) scale(-0.78, 0.78)">
+    <polygon points="-14,16 12,2 12,30" fill="#529764"/>
+    <ellipse cx="32" cy="16" rx="28" ry="16" fill="#529764"/>
+    <circle cx="46" cy="12" r="3.5" fill="#111" stroke="#fff" stroke-width="2"/>
+  </g>
+  <!-- Fish 5 (pink, facing right) -->
+  <g transform="translate(46, 198) scale(0.76)">
+    <polygon points="-14,16 12,2 12,30" fill="#ff7575"/>
+    <ellipse cx="32" cy="16" rx="28" ry="16" fill="#ff7575"/>
+    <circle cx="46" cy="12" r="3.5" fill="#111" stroke="#fff" stroke-width="2"/>
+  </g>
+</svg>

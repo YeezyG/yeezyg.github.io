@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="100%" r="90%">
+      <stop offset="0%" stop-color="#1f2d40"/>
+      <stop offset="100%" stop-color="#0b0d14"/>
+    </radialGradient>
+    <radialGradient id="bodyGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#008870"/>
+      <stop offset="100%" stop-color="#00614f"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="320" fill="url(#sky)"/>
+  <!-- Stars -->
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="54" cy="48" r="1.5"/>
+    <circle cx="118" cy="34" r="1"/>
+    <circle cx="312" cy="44" r="2"/>
+    <circle cx="352" cy="96" r="1.5"/>
+    <circle cx="72" cy="128" r="1.2"/>
+    <circle cx="288" cy="112" r="1"/>
+    <circle cx="340" cy="180" r="1.4"/>
+  </g>
+  <!-- Corpus -->
+  <path d="M84 320 C84 236 136 202 200 202 C264 202 316 236 316 320 Z" fill="url(#bodyGrad)"/>
+  <ellipse cx="200" cy="230" rx="44" ry="52" fill="none" stroke="#ffbb33" stroke-width="7"/>
+  <!-- Ears -->
+  <rect x="131" y="106" width="14" height="32" rx="7" fill="#008068"/>
+  <rect x="255" y="106" width="14" height="32" rx="7" fill="#008068"/>
+  <!-- Head -->
+  <rect x="140" y="48" width="120" height="176" rx="60" fill="#008068"/>
+  <!-- Hair tuft -->
+  <path d="M200 32 L211 26 L216 42 L208 50 L192 50 L184 42 L189 26 Z" fill="#ff3333"/>
+  <!-- Forehead folds -->
+  <rect x="172" y="72" width="56" height="4" rx="2" fill="#000" opacity="0.22"/>
+  <rect x="186" y="83" width="28" height="4" rx="2" fill="#000" opacity="0.22"/>
+  <!-- Eyes -->
+  <circle cx="172" cy="122" r="17" fill="#ffbb33" stroke="#005545" stroke-width="2"/>
+  <circle cx="228" cy="122" r="17" fill="#ffbb33" stroke="#005545" stroke-width="2"/>
+  <circle cx="172" cy="122" r="9" fill="#000" stroke="#550080" stroke-width="2"/>
+  <circle cx="228" cy="122" r="9" fill="#000" stroke="#550080" stroke-width="2"/>
+  <circle cx="176" cy="117" r="2.6" fill="#fff"/>
+  <circle cx="232" cy="117" r="2.6" fill="#fff"/>
+  <!-- Nose -->
+  <path d="M188 152 Q200 144 212 152" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="194" cy="154" r="3" fill="#000" opacity="0.25"/>
+  <circle cx="206" cy="154" r="3" fill="#000" opacity="0.25"/>
+  <!-- Mouth -->
+  <path d="M166 174 H234 V186 C234 202 218 208 200 208 C182 208 166 202 166 186 Z" fill="#005580" stroke="#004438" stroke-width="3"/>
+  <rect x="171" y="176" width="12" height="6" rx="2" fill="#fff"/>
+  <rect x="186" y="176" width="12" height="6" rx="2" fill="#fff"/>
+  <rect x="201" y="176" width="12" height="6" rx="2" fill="#fff"/>
+  <rect x="216" y="176" width="12" height="6" rx="2" fill="#fff"/>
+  <!-- Mini side dock preview -->
+  <rect x="22" y="84" width="34" height="152" rx="12" fill="#323264" opacity="0.88"/>
+  <rect x="28" y="94" width="22" height="22" rx="6" fill="#ffffff" stroke="#9147ff" stroke-width="2"/>
+  <rect x="28" y="124" width="22" height="22" rx="6" fill="#e6e6f2" opacity="0.85"/>
+  <rect x="28" y="154" width="22" height="22" rx="6" fill="#e6e6f2" opacity="0.85"/>
+  <rect x="28" y="184" width="22" height="22" rx="6" fill="#e6e6f2" opacity="0.85"/>
+  <rect x="28" y="210" width="22" height="18" rx="6" fill="#e6e6f2" opacity="0.6"/>
+</svg>

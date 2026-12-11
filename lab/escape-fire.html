@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>逃离火灾 · 小测试 · 椰子糕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="逃离火灾算法可视化：在 8×8 网格中放墙阻挡火焰，计算最长可停留时间并演示逃生过程。">
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:500,600,700|Work+Sans:400,500,600&display=swap" rel="stylesheet">
+  <link href="../tools/tools.css?v=20261211" rel="stylesheet">
+  <link href="lab.css?v=20261211" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#escape-fire">跳到逃离火灾</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img src="../images/logo.png" alt="">
+      <span>椰子糕<small>YEEZYG</small></span>
+    </a>
+    <a class="back-link" href="index.html">返回小测试</a>
+  </header>
+
+  <main class="page" id="escape-fire">
+    <p class="eyebrow">ESCAPE FIRE</p>
+    <h1>逃离火灾</h1>
+    <p class="lede">在 0 分钟时点击空白格放置或取消墙壁，自动用二分查找 + BFS 计算起点最长可停留时间。</p>
+
+    <div class="fire-layout">
+      <section class="panel fire-board-panel" aria-label="逃离火灾棋盘">
+        <div class="fire-grid" id="fire-grid"></div>
+
+        <div class="fire-timeline" id="fire-timeline">
+          <div class="fire-timeline-head">
+            <label class="fire-timeline-label" for="fire-slider">时间轴</label>
+            <span class="fire-timeline-time" id="fire-time">0 min</span>
+          </div>
+          <input class="fire-slider" id="fire-slider" type="range" min="0" max="14" step="1" value="0">
+          <div class="fire-marks" id="fire-marks"></div>
+        </div>
+
+        <div class="fire-actions">
+          <button class="btn-solid" type="button" id="btn-play">演示逃生</button>
+          <button class="btn-ghost" type="button" id="btn-reset">重新随机</button>
+          <button class="btn-ghost" type="button" id="btn-clear-walls">清空墙壁</button>
+        </div>
+      </section>
+
+      <aside class="panel result-card" id="fire-result" data-tone="profit" aria-live="polite">
+        <p class="result-kicker">算法结果</p>
+        <div class="result-head">
+          <div class="result-quote">
+            <p class="result-value" id="fire-hero-value">—</p>
+            <p class="result-unit" id="fire-hero-unit"></p>
+          </div>
+        </div>
+        <p class="result-judge" id="fire-hero-judge"></p>
+        <p class="result-sub" id="fire-hero-sub"></p>
+
+        <dl class="breakdown">
+          <div>
+            <dt>最长停留</dt>
+            <dd id="stat-stay">—</dd>
+          </div>
+          <div>
+            <dt>逃生步数</dt>
+            <dd id="stat-steps">—</dd>
+          </div>
+          <div>
+            <dt>已放墙壁</dt>
+            <dd id="stat-walls">0 块</dd>
+          </div>
+        </dl>
+
+        <ul class="fire-legend" aria-label="图例">
+          <li><span class="legend-swatch is-person"></span>起点 / 人物</li>
+          <li><span class="legend-swatch is-house"></span>安全屋</li>
+          <li><span class="legend-swatch is-fire"></span>蔓延火焰</li>
+          <li><span class="legend-swatch is-wall"></span>防火墙（可点）</li>
+        </ul>
+
+        <ul class="notes">
+          <li>仅在 0 min 时可点击格子放墙或撤墙。</li>
+          <li>火焰每分钟向上下左右四邻蔓延一格，墙壁可阻挡火焰与行走。</li>
+        </ul>
+      </aside>
+    </div>
+
+    <noscript><p class="lede">这个互动测试需要开启浏览器的 JavaScript。</p></noscript>
+  </main>
+
+  <footer class="site-footer">椰子糕 · 逃离火灾</footer>
+
+  <script src="escape-fire.js?v=20261211"></script>
+</body>
+</html>

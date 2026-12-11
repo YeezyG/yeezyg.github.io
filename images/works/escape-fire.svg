@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f1fb"/>
+      <stop offset="100%" stop-color="#ede4f7"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a59"/>
+      <stop offset="100%" stop-color="#e53935"/>
+    </linearGradient>
+    <linearGradient id="person" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="house" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" fill="url(#bg)"/>
+  <g transform="translate(86, 46)">
+    <rect x="-12" y="-12" width="252" height="252" rx="20" fill="#ffffff" stroke="#e4d8f2" stroke-width="2"/>
+    <!-- 6x6 stylized grid -->
+    <g fill="#f6f2f9" stroke="#ebe2f4" stroke-width="1.5">
+      <rect x="0" y="0" width="34" height="34" rx="7" fill="url(#person)" stroke="none"/>
+      <rect x="38" y="0" width="34" height="34" rx="7"/>
+      <rect x="76" y="0" width="34" height="34" rx="7"/>
+      <rect x="114" y="0" width="34" height="34" rx="7"/>
+      <rect x="152" y="0" width="34" height="34" rx="7"/>
+      <rect x="190" y="0" width="34" height="34" rx="7"/>
+
+      <rect x="0" y="38" width="34" height="34" rx="7"/>
+      <rect x="38" y="38" width="34" height="34" rx="7" fill="#5b5366" stroke="none"/>
+      <rect x="76" y="38" width="34" height="34" rx="7" fill="#5b5366" stroke="none"/>
+      <rect x="114" y="38" width="34" height="34" rx="7"/>
+      <rect x="152" y="38" width="34" height="34" rx="7" fill="url(#fire)" stroke="none"/>
+      <rect x="190" y="38" width="34" height="34" rx="7"/>
+
+      <rect x="0" y="76" width="34" height="34" rx="7"/>
+      <rect x="38" y="76" width="34" height="34" rx="7"/>
+      <rect x="76" y="76" width="34" height="34" rx="7" fill="#5b5366" stroke="none"/>
+      <rect x="114" y="76" width="34" height="34" rx="7" fill="url(#fire)" stroke="none"/>
+      <rect x="152" y="76" width="34" height="34" rx="7" fill="url(#fire)" stroke="none"/>
+      <rect x="190" y="76" width="34" height="34" rx="7" fill="url(#fire)" stroke="none"/>
+
+      <rect x="0" y="114" width="34" height="34" rx="7"/>
+      <rect x="38" y="114" width="34" height="34" rx="7" fill="url(#fire)" stroke="none"/>
+      <rect x="76" y="114" width="34" height="34" rx="7"/>
+      <rect x="114" y="114" width="34" height="34" rx="7" fill="#5b5366" stroke="none"/>
+      <rect x="152" y="114" width="34" height="34" rx="7" fill="url(#fire)" stroke="none"/>
+      <rect x="190" y="114" width="34" height="34" rx="7"/>
+
+      <rect x="0" y="152" width="34" height="34" rx="7"/>
+      <rect x="38" y="152" width="34" height="34" rx="7"/>
+      <rect x="76" y="152" width="34" height="34" rx="7"/>
+      <rect x="114" y="152" width="34" height="34" rx="7"/>
+      <rect x="152" y="152" width="34" height="34" rx="7"/>
+      <rect x="190" y="152" width="34" height="34" rx="7"/>
+
+      <rect x="0" y="190" width="34" height="34" rx="7"/>
+      <rect x="38" y="190" width="34" height="34" rx="7"/>
+      <rect x="76" y="190" width="34" height="34" rx="7"/>
+      <rect x="114" y="190" width="34" height="34" rx="7"/>
+      <rect x="152" y="190" width="34" height="34" rx="7"/>
+      <rect x="190" y="190" width="34" height="34" rx="7" fill="url(#house)" stroke="none"/>
+    </g>
+    <!-- Escape path dots -->
+    <g fill="#9147ff" opacity="0.65">
+      <circle cx="17" cy="55" r="4"/>
+      <circle cx="17" cy="93" r="4"/>
+      <circle cx="17" cy="131" r="4"/>
+      <circle cx="17" cy="169" r="4"/>
+      <circle cx="55" cy="169" r="4"/>
+      <circle cx="93" cy="169" r="4"/>
+      <circle cx="131" cy="169" r="4"/>
+      <circle cx="169" cy="169" r="4"/>
+      <circle cx="207" cy="169" r="4"/>
+    </g>
+    <!-- Person dot & house roof -->
+    <circle cx="17" cy="17" r="7" fill="#fff"/>
+    <path d="M198 209l9-8 9 8v8h-6v-5h-6v5h-6z" fill="#fff"/>
+  </g>
+</svg>

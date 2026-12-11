@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>养鱼喂鱼 · 小测试 · 椰子糕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="点击水面任意位置投喂鱼食，小鱼会寻味游来抢食、吐泡泡并慢慢长胖。">
+  <link rel="shortcut icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:500,600,700|Work+Sans:400,500,600&display=swap" rel="stylesheet">
+  <link href="../tools/tools.css?v=20261211" rel="stylesheet">
+  <link href="lab.css?v=20261211" rel="stylesheet">
+  <style>
+    body.stage-page {
+      background: #349ef8;
+    }
+
+    .pool {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: linear-gradient(180deg, #86defc 0%, #71cceb 20%, #73b2f1, #349ef8 83%, #cce293 93%, #e6cd6a 100%);
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pool-hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(15, 42, 74, 0.12);
+      transition: opacity 0.6s ease;
+    }
+
+    .pool-hint.is-hidden {
+      opacity: 0;
+    }
+
+    .fish {
+      width: 60px;
+      height: 30px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 15;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .fish.left .fish-body {
+      transform: scaleX(-1);
+    }
+
+    .fish.fish-type1 .fish-body { --main-skin: rgb(230, 136, 72); }
+    .fish.fish-type2 .fish-body { --main-skin: rgb(230, 90, 72); }
+    .fish.fish-type3 .fish-body { --main-skin: rgb(72, 127, 230); }
+    .fish.fish-type4 .fish-body { --main-skin: rgb(241, 207, 94); }
+    .fish.fish-type5 .fish-body { --main-skin: rgb(82, 151, 100); }
+    .fish.fish-type6 .fish-body { --main-skin: rgb(255, 117, 117); }
+
+    .fish-main {
+      transition: transform 0.3s ease;
+      transform-origin: center center;
+    }
+
+    .fish-body {
+      position: relative;
+      margin-left: 6px;
+      width: 50px;
+      height: 30px;
+      border-radius: 50% 50%;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      background-color: var(--main-skin);
+      transition: transform 0.45s ease;
+      transform-origin: 50% 50%;
+    }
+
+    .fish-body::before {
+      content: "";
+      display: block;
+      position: absolute;
+      left: -11px;
+      width: 0;
+      height: 0;
+      border-left: solid 25px var(--main-skin);
+      border-top: solid 15px transparent;
+      border-bottom: solid 15px transparent;
+      animation: tail-wag 0.24s linear infinite;
+    }
+
+    .fish-body::after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 8px;
+      left: 34px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: black;
+      box-shadow: 0 0 0 2px white;
+    }
+
+    .fish-fins {
+      width: 0;
+      height: 0;
+      border-left: solid 6px var(--main-skin);
+      border-top: solid 3px transparent;
+      border-bottom: solid 3px transparent;
+      position: absolute;
+      top: 17px;
+      left: 20px;
+      filter: brightness(5.5);
+      opacity: 0.14;
+      animation: fin-wag 0.24s linear infinite;
+      transform-origin: 100% 100%;
+    }
+
+    .bubble {
+      width: 6px;
+      height: 6px;
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+      animation: bubble-up 4.8s linear forwards;
+    }
+
+    .bubble-body {
+      width: 6px;
+      height: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      position: absolute;
+      animation: sway 3s linear infinite;
+    }
+
+    .food {
+      width: 10px;
+      height: 7px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 12;
+      will-change: transform;
+    }
+
+    .food-body {
+      width: 10px;
+      height: 7px;
+      border-radius: 45% 42%;
+      background: rgb(82, 57, 43);
+      animation: sway 3s linear infinite;
+    }
+
+    .ripple {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 8;
+      animation: ripple-out 0.65s ease-out forwards;
+    }
+
+    @keyframes fin-wag {
+      0%, 100% { opacity: 0.12; transform: scaleX(1); }
+      50% { opacity: 0.2; transform: scaleX(1.3); }
+    }
+
+    @keyframes tail-wag {
+      0%, 100% { opacity: 0.92; transform: scaleX(1); }
+      50% { opacity: 1; transform: scaleX(1.3); }
+    }
+
+    @keyframes bubble-up {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-560px); }
+    }
+
+    @keyframes sway {
+      0%, 20%, 40%, 60%, 80%, 100% { transform: translateX(0) rotate(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-8px) rotate(24deg); }
+    }
+
+    @keyframes ripple-out {
+      0% { opacity: 0.85; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(4.2); }
+    }
+  </style>
+</head>
+<body class="stage-page">
+  <header class="stage-bar">
+    <div class="stage-bar-group">
+      <a class="stage-pill is-light" href="index.html">← 返回小测试</a>
+      <span class="stage-pill is-light is-static" id="pool-stats">10 条鱼 · 已投喂 0</span>
+    </div>
+    <div class="stage-bar-group">
+      <button class="stage-pill is-light" type="button" id="btn-add-fish">+ 放一条鱼</button>
+      <button class="stage-pill is-light" type="button" id="btn-reset-pool">重置鱼池</button>
+    </div>
+  </header>
+
+  <div class="pool" id="pool" aria-label="点击水面投喂小鱼"></div>
+  <div class="pool-hint" id="pool-hint">点击水面任意位置投喂鱼食</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var INITIAL_FISH = 10;
+      var MAX_FISH = 36;
+      var pool = document.getElementById("pool");
+      var statsEl = document.getElementById("pool-stats");
+      var hintEl = document.getElementById("pool-hint");
+      var addFishBtn = document.getElementById("btn-add-fish");
+      var resetBtn = document.getElementById("btn-reset-pool");
+
+      var width = pool.clientWidth || window.innerWidth;
+      var height = pool.clientHeight || window.innerHeight;
+      var fishList = [];
+      var foodList = [];
+      var fedCount = 0;
+      var fishSeq = 0;
+
+      function rand(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function updateStats() {
+        statsEl.textContent = fishList.length + " 条鱼 · 已投喂 " + fedCount;
+      }
+
+      function createFish() {
+        var id = fishSeq++;
+        var type = "fish-type" + (1 + Math.floor(Math.random() * 6));
+        var direction = Math.random() > 0.5 ? 1 : -1;
+        var level = Math.floor(Math.random() * 2);
+
+        var el = document.createElement("div");
+        el.className = "fish " + type + (direction === -1 ? " left" : "");
+
+        var main = document.createElement("div");
+        main.className = "fish-main";
+        main.style.transform = "scale(" + (1 + level * 0.025) + ")";
+
+        var body = document.createElement("div");
+        body.className = "fish-body";
+
+        var fins = document.createElement("div");
+        fins.className = "fish-fins";
+
+        body.appendChild(fins);
+        main.appendChild(body);
+        el.appendChild(main);
+        pool.appendChild(el);
+
+        var fish = {
+          id: id,
+          x: rand(10, Math.max(40, width - 80)),
+          y: rand(70, Math.max(120, height - 90)),
+          direction: direction,
+          speed: rand(1.1, 2.8),
+          bTime: rand(80, 260),
+          bMax: rand(260, 720),
+          sy: Math.random() * Math.PI * 2,
+          level: level,
+          el: el,
+          main: main
+        };
+        fishList.push(fish);
+        return fish;
+      }
+
+      function spawnBubble(fish) {
+        var bubble = document.createElement("div");
+        bubble.className = "bubble";
+        var mouthX = fish.direction === 1 ? fish.x + 56 : fish.x + 2;
+        bubble.style.left = mouthX + "px";
+        bubble.style.top = (fish.y + 10) + "px";
+
+        var body = document.createElement("div");
+        body.className = "bubble-body";
+        bubble.appendChild(body);
+        pool.appendChild(bubble);
+
+        setTimeout(function () {
+          if (bubble.parentNode) {
+            bubble.parentNode.removeChild(bubble);
+          }
+        }, 4900);
+      }
+
+      function spawnRipple(x, y) {
+        var ripple = document.createElement("div");
+        ripple.className = "ripple";
+        ripple.style.left = x + "px";
+        ripple.style.top = y + "px";
+        pool.appendChild(ripple);
+        setTimeout(function () {
+          if (ripple.parentNode) {
+            ripple.parentNode.removeChild(ripple);
+          }
+        }, 700);
+      }
+
+      function dropFood(x, y) {
+        var el = document.createElement("div");
+        el.className = "food";
+        el.style.transform = "translate(" + x + "px," + y + "px)";
+
+        var body = document.createElement("div");
+        body.className = "food-body";
+        el.appendChild(body);
+        pool.appendChild(el);
+
+        foodList.push({ x: x, y: y, el: el });
+        spawnRipple(x, y);
+        hintEl.classList.add("is-hidden");
+      }
+
+      function resetPool() {
+        fishList.forEach(function (f) {
+          if (f.el.parentNode) f.el.parentNode.removeChild(f.el);
+        });
+        foodList.forEach(function (fd) {
+          if (fd.el.parentNode) fd.el.parentNode.removeChild(fd.el);
+        });
+        fishList = [];
+        foodList = [];
+        fedCount = 0;
+        for (var i = 0; i < INITIAL_FISH; i++) {
+          createFish();
+        }
+        updateStats();
+      }
+
+      function tick() {
+        for (var fi = foodList.length - 1; fi >= 0; fi--) {
+          var fd = foodList[fi];
+          fd.y += 0.9;
+          if (fd.y > height - 10) {
+            if (fd.el.parentNode) fd.el.parentNode.removeChild(fd.el);
+            foodList.splice(fi, 1);
+          } else {
+            fd.el.style.transform = "translate(" + fd.x + "px," + fd.y + "px)";
+          }
+        }
+
+        for (var i = 0; i < fishList.length; i++) {
+          var fish = fishList[i];
+          if (++fish.bTime > fish.bMax) {
+            fish.bTime = 0;
+            spawnBubble(fish);
+          }
+
+          if (foodList.length > 0) {
+            var nearestIdx = 0;
+            var bestDist = Infinity;
+            for (var j = 0; j < foodList.length; j++) {
+              var dx0 = foodList[j].x - (fish.x + 30);
+              var dy0 = foodList[j].y - (fish.y + 15);
+              var dist = dx0 * dx0 + dy0 * dy0;
+              if (dist < bestDist) {
+                bestDist = dist;
+                nearestIdx = j;
+              }
+            }
+
+            var target = foodList[nearestIdx];
+            var dx = target.x - (fish.x + 30);
+            var dy = target.y - (fish.y + 15);
+            fish.direction = dx >= 0 ? 1 : -1;
+
+            if (Math.abs(dx) < 14 && Math.abs(dy) < 14) {
+              fish.level = Math.min(fish.level + 1, 30);
+              fish.main.style.transform = "scale(" + (1 + fish.level * 0.025) + ")";
+              if (target.el.parentNode) target.el.parentNode.removeChild(target.el);
+              foodList.splice(nearestIdx, 1);
+              fedCount++;
+              updateStats();
+              fish.direction = Math.random() > 0.5 ? 1 : -1;
+            } else {
+              var angle = Math.atan2(dy, dx);
+              fish.x += fish.speed * 1.35 * Math.cos(angle);
+              fish.y += fish.speed * 1.35 * Math.sin(angle);
+            }
+          } else {
+            fish.x += fish.speed * fish.direction;
+            fish.sy += 0.02;
+            fish.y += Math.cos(fish.sy) * 0.9;
+          }
+
+          if (fish.x < -60) {
+            fish.x = -60;
+            fish.direction = 1;
+            fish.speed = rand(1.1, 2.8);
+          }
+          if (fish.x > width + 10) {
+            fish.x = width + 10;
+            fish.direction = -1;
+            fish.speed = rand(1.1, 2.8);
+          }
+          if (fish.y < 60) {
+            fish.y = 60;
+          }
+          if (fish.y > height - 60) {
+            fish.y = height - 60;
+          }
+
+          fish.el.classList.toggle("left", fish.direction === -1);
+          fish.el.style.transform = "translate(" + fish.x.toFixed(1) + "px," + fish.y.toFixed(1) + "px)";
+        }
+
+        window.requestAnimationFrame(tick);
+      }
+
+      pool.addEventListener("pointerdown", function (event) {
+        var rect = pool.getBoundingClientRect();
+        dropFood(event.clientX - rect.left, event.clientY - rect.top);
+      });
+
+      addFishBtn.addEventListener("click", function () {
+        if (fishList.length < MAX_FISH) {
+          createFish();
+          updateStats();
+        }
+      });
+
+      resetBtn.addEventListener("click", resetPool);
+
+      window.addEventListener("resize", function () {
+        width = pool.clientWidth || window.innerWidth;
+        height = pool.clientHeight || window.innerHeight;
+      });
+
+      resetPool();
+      window.requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
